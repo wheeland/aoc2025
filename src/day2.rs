@@ -1,11 +1,7 @@
 use std::collections::HashSet;
 
 const fn digits(n: u64) -> u32 {
-    if n == 0 {
-        0
-    } else {
-        digits(n / 10) + 1
-    }
+    if n == 0 { 0 } else { digits(n / 10) + 1 }
 }
 
 const _: () = assert!(digits(0) == 0);
@@ -15,9 +11,7 @@ const _: () = assert!(digits(1234) == 4);
 
 fn base2id(base: u64, parts: u32) -> u64 {
     let d = digits(base);
-    (0..parts)
-        .map(|exp| base * 10u64.pow(exp * d))
-        .sum()
+    (0..parts).map(|exp| base * 10u64.pow(exp * d)).sum()
 }
 
 fn extract(parts: u32, mut lo: u64, mut hi: u64, into: &mut HashSet<u64>) {
@@ -26,14 +20,14 @@ fn extract(parts: u32, mut lo: u64, mut hi: u64, into: &mut HashSet<u64>) {
     if digits(lo) % parts != 0 {
         lo = 10u64.pow((digits(lo) / parts + 1) * parts - 1);
     }
-    
+
     if digits(hi) % parts != 0 {
         hi = 10u64.pow((digits(hi) / parts) * parts) - 1;
     }
 
     assert_eq!(digits(lo) % parts, 0);
     assert_eq!(digits(hi) % parts, 0);
-    
+
     if lo < hi {
         assert_eq!(digits(lo), digits(hi));
         assert_eq!(digits(lo) % parts, 0);
@@ -76,7 +70,7 @@ pub fn day2() {
         let mut invalid = HashSet::new();
         extract(2, lo, hi, &mut invalid);
         count1 += invalid.iter().sum::<u64>();
-        
+
         let mut invalid = HashSet::new();
         for parts in 2..(digits(hi) + 1) {
             extract(parts, lo, hi, &mut invalid);

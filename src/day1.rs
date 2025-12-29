@@ -17,7 +17,7 @@ pub fn day1() {
 
         count2 += mag.abs() / 100;
         let mag = mag % 100;
-        
+
         let dial_new = dial + sign * mag;
         assert!(dial_new > 0);
 
