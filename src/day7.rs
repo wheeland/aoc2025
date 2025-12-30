@@ -9,28 +9,25 @@ pub fn day7() {
     assert!(lines.iter().all(|line| line.len() == width));
 
     let mut splits = 0;
-    let mut rays = vec![false; width];
-    rays[lines[0].iter().position(|ch| *ch == 'S').unwrap()] = true;
+    let mut timelines = vec![0u64; width];
+    timelines[lines[0].iter().position(|ch| *ch == 'S').unwrap()] = 1;
 
     for y in 1..lines.len() {
-        let mut rays_new = vec![false; width];
-        for x in rays
-            .iter()
-            .enumerate()
-            .filter_map(|(idx, ray)| ray.then_some(idx))
-        {
+        let mut timelines_new = vec![0; width];
+        for (x, count) in timelines.iter().enumerate() {
             match lines[y][x] {
-                '.' => rays_new[x] = true,
+                '.' => timelines_new[x] += count,
                 '^' => {
-                    rays_new[x - 1] = true;
-                    rays_new[x + 1] = true;
+                    timelines_new[x - 1] += count;
+                    timelines_new[x + 1] += count;
                     splits += 1;
                 }
                 _ => panic!("ooph"),
             }
         }
-        rays = rays_new;
+        timelines = timelines_new;
     }
 
     println!("[day  7.1]: {}", splits);
+    println!("[day  7.2]: {}", timelines.iter().sum::<u64>());
 }
